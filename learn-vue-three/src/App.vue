@@ -2,6 +2,7 @@
   <h1>{{ message }}</h1>
   <button @click="sortUsersByAge">Sort users by age</button>
   <button @click="hideInactiveUsers">Hide inactive users</button>
+  <button @click="showFirstTwoUsers">Show first two users</button>
   <ul>
     <li v-for="(user, index) in users" :key="user.id">
       {{ index }} - {{ user.id }} - {{ user.name }} - {{ user.age }} -
@@ -26,7 +27,13 @@ function sortUsersByAge() {
 }
 
 function hideInactiveUsers() {
+  // need to reassign the array to trigger reactivity, as filter returns a new array
   users.value = users.value.filter((user) => user.isActive);
+}
+
+function showFirstTwoUsers() {
+  // need to reassign the array to trigger reactivity, as slice returns a new array
+  users.value = users.value.slice(0, 2);
 }
 </script>
 
